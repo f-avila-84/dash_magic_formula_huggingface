@@ -1,0 +1,262 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap');
+
+/* Variáveis de Cores e Fontes */
+:root {
+    --primary-color: #1E3D82; /* Azul Escuro da Capa */
+    --secondary-color: #EFC448; /* Dourado/Amarelo da Capa */
+    --text-color-light: #FFFFFF; /* Branco para texto em fundo escuro */
+    --text-color-dark: #333333; /* Cinza escuro para texto em fundo claro */
+    --input-bg-color-dark: #365B8F; /* Azul um pouco mais claro para inputs em sidebar */
+    --input-bg-color-light: hsl(215, 32%, 46%); /* Azul um pouco mais claro para opções em sidebar */
+
+    --table-bg-color-odd: #F8F8F8; /* Quase branco para linhas ímpares da tabela */
+    --table-bg-color-even: #EEEEEE; /* Cinza claro para linhas pares da tabela */
+}
+
+/* Base - Fundo da Página Inteira e Fonte Padrão */
+html, body, #_dash-app { /* Target the entire Dash app container */
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    background-color: white !important; /* Força fundo branco */
+    font-family: 'Open Sans', sans-serif;
+    color: var(--text-color-dark);
+}
+
+/* Cabeçalho Fixo */
+#fixed-header-container {
+    background-color: var(--primary-color);
+    padding: 20px 0;
+    text-align: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.header-title-text {
+    font-size: 2.8em;
+    font-weight: bold;
+    font-family: "Baskerville Old Face", serif; /* Fonte de sistema */
+    margin-bottom: -10px; /* Espaço entre título e subtítulo */
+}
+
+.header-subtitle-text {
+    font-size: 1.6em;
+    font-family: "Baskerville Old Face", serif; /* Fonte de sistema */
+    margin-top: -10px;
+    color: white;
+}
+
+.golden-line {
+    height: 3px;
+    background-color: var(--secondary-color);
+    width: 70%;
+    max-width: 600px;
+    margin: 5px auto;
+    border-radius: 2px;
+}
+
+/* Wrapper para Sidebar e Conteúdo Principal */
+.main-content-wrapper {
+    display: flex; /* Habilita layout flexível */
+    padding-top: 150px; /* Espaço para o cabeçalho fixo */
+    min-height: calc(100vh - 150px); /* Garante que o conteúdo ocupe o restante da tela */
+}
+
+/* Sidebar */
+#sidebar {
+    background-color: var(--primary-color);
+    width: 280px; /* Largura fixa da sidebar */
+    padding: 20px;
+    color: var(--text-color-light);
+    flex-shrink: 0; /* Previne que a sidebar encolha */
+    overflow-y: auto; /* Adiciona scroll se o conteúdo for muito longo */
+}
+
+#sidebar h3 { /* Títulos na sidebar */
+    color: var(--secondary-color);
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(255,215,0,0.5);
+}
+
+.sidebar-label { /* Labels dos inputs na sidebar */
+    color: var(--text-color-light);
+    font-weight: 600;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+/* Estilização dos Componentes Dash na Sidebar */
+
+/* Slider */
+.dash-slider-custom .rc-slider-track { /* Parte preenchida do slider */
+    background-color: var(--secondary-color) !important;
+}
+.dash-slider-custom .rc-slider-handle { /* Pino do slider */
+    border-color: var(--secondary-color) !important;
+    background-color: var(--secondary-color) !important;
+}
+.dash-slider-custom .rc-slider-rail { /* Trilha vazia do slider */
+    background-color: var(--input-bg-color-dark) !important;
+}
+.dash-slider-custom .rc-slider-mark-text { /* Texto das marcas do slider */
+    color: var(--text-color-light) !important;
+}
+
+/* Inputs de Texto/Número */
+.dash-input-custom .dash-input { /* Input field */
+    background-color: var(--input-bg-color-dark) !important;
+    border: 1px solid var(--secondary-color) !important;
+    color: var(--text-color-light) !important;
+    border-radius: 5px;
+    padding: 8px 10px;
+}
+
+/* Radio Items */
+.dash-radioitems-custom .rc-radio-inner {
+    border-color: var(--secondary-color) !important; /* Borda do círculo */
+    background-color: var(--input-bg-color-dark) !important; /* Fundo do círculo */
+}
+.dash-radioitems-custom .rc-radio-checked .rc-radio-inner {
+    background-color: var(--secondary-color) !important; /* Fundo do círculo selecionado */
+}
+.dash-radioitems-custom .rc-radio + span {
+    color: var(--text-color-light) !important; /* Texto do radio item */
+}
+.dash-radioitems-custom .rc-radio-checked .rc-radio-inner::after {
+    background-color: var(--primary-color) !important; /* O 'ponto' interno do radio selecionado */
+}
+
+
+/* Dropdown (Multi-select) */
+.dash-dropdown-custom .Select-control {
+    background-color: var(--input-bg-color-dark) !important;
+    border: 1px solid var(--secondary-color) !important;
+    color: var(--text-color-light) !important;
+    border-radius: 5px;
+}
+.dash-dropdown-custom .Select-input { /* Onde digita para buscar opções */
+    color: var(--text-color-light) !important;
+}
+.dash-dropdown-custom .Select-placeholder { /* Texto de placeholder */
+    color: var(--text-color-light) !important;
+}
+.dash-dropdown-custom .Select--multi .Select-value { /* Tags dos itens selecionados */
+    background-color: var(--secondary-color) !important;
+    color: var(--primary-color) !important; /* Texto da tag em azul */
+    border: 1px solid var(--secondary-color) !important;
+    border-radius: 3px;
+}
+
+/* AQUI: Ajuste do ícone 'X' - Cor mais escura e negrito para contraste */
+.dash-dropdown-custom .Select-value-icon {
+    color: var(--text-color-light) !important; /* Cor principal para maior contraste */
+    font-weight: bold !important; /* Torna o 'X' mais visível */
+    opacity: 1 !important; /* Garante que não esteja transparente */
+}
+
+/* AQUI: Ajuste do texto da tag selecionada - Cor mais clara para contraste */
+.dash-dropdown-custom .Select-value-label {
+    color: var(--text-color-light) !important; /* Cor principal para maior contraste */
+    /*font-weight: bold !important; /* Torna o 'X' mais visível */
+    opacity: 1 !important; /* Garante que não esteja transparente */
+}
+
+/* AQUI: Melhorando o contraste das opções do dropdown - Fundo branco, texto escuro */
+.dash-dropdown-custom .Select-menu-outer { /* Container do menu dropdown */
+    background-color: var(--input-bg-color-light) !important; /* Fundo escuro atenuado para as opções */
+    border: 1px solid  var(--primary-color) !important; /* Cor secundária a\o redor da lista selecionável */
+    border-radius: 5px;
+}
+
+/* AQUI: Melhorando o contraste das opções do dropdown - Fundo branco, texto escuro */
+.dash-dropdown-custom .Select-option { /* Opções no dropdown */
+    color: var(--text-color-light) !important; /* Texto claro para melhor legibilidade */
+    background-color: white !important; /* Fundo branco */
+    padding: 10px;
+}
+.dash-dropdown-custom .Select-option.is-focused,
+.dash-dropdown-custom .Select-option.is-selected {
+    background-color: var(--secondary-color) !important; /* Opção focada/selecionada */
+    color: var(--primary-color) !important; /* Texto azul escuro */
+}
+.dash-dropdown-custom .Select-arrow { /* Seta do dropdown */
+    border-top-color: var(--text-color-light) !important;
+}
+
+
+/* Conteúdo Principal */
+#main-content {
+    flex-grow: 1; /* Ocupa o espaço restante */
+    padding: 20px;
+    background-color: white; /* Garante fundo branco para o conteúdo principal */
+    /* AQUI: Adiciona min-width para forçar o overflowX da tabela, se necessário */
+    min-width: 0; /* Permite que o conteúdo encolha para ativar o overflow */
+}
+
+/* Títulos no Conteúdo Principal */
+#main-content h1, #main-content h2, #main-content h3 {
+    color: var(--primary-color);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+}
+
+/* Texto geral no Conteúdo Principal */
+#main-content p {
+    color: var(--text-color-dark);
+}
+
+/* Linhas Horizontais (fora do cabeçalho) */
+hr {
+    border: none;
+    border-top: 2px solid var(--primary-color);
+    margin: 2em 0;
+}
+
+/* Estilo para o Dash DataTable */
+.dash-table-container {
+    /* Aumenta a flexibilidade do container da tabela */
+    width: 100%;
+    /* overflowX: 'auto' já está na prop style_table, mas um fallback ou garantia */
+}
+.dash-table-container .dash-header {
+    background-color: var(--table-bg-color-even);
+    border-bottom: 2px solid var(--primary-color);
+}
+.dash-table-container .dash-header .dash-cell-value {
+    color: var(--primary-color);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+}
+.dash-table-container .dash-cell {
+    color: var(--text-color-dark);
+}
+/* Estilo para as linhas alternadas */
+.dash-table-container table tr:nth-child(even) {
+    background-color: var(--table-bg-color-even);
+}
+.dash-table-container table tr:nth-child(odd) {
+    background-color: var(--table-bg-color-odd);
+}
+
+/* Info Box */
+.info-box-container {
+    background-color: #F0F2F6;
+    color: #333333;
+    border-left: 8px solid #CCCCCC;
+    font-weight: normal;
+    padding: 1em;
+    border-radius: 8px;
+    margin-top: 20px;
+    width: fit-content;
+}
+.info-box-container a {
+    color: #4A90E2; /* Cor para links, pode ajustar para algo que combine mais */
+}
